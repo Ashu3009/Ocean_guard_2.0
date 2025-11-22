@@ -7,7 +7,12 @@
       "Bash(del MOSQUITTO_INSTALL.md HTTP_SETUP.md SETUP_GUIDE.md QUICK_START.md)",
       "Bash(git init:*)",
       "Bash(git config:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(python:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(taskkill:*)"
     ],
     "deny": [],
     "ask": []

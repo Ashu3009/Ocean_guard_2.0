@@ -14,7 +14,7 @@ class StorageManager:
         self.metadata_file = self.base_path / "metadata.json"
 
         # Create directory structure
-        self.categories = ["manual", "suspected", "approved", "live", "captured"]
+        self.categories = ["manual", "suspected", "warned", "approved", "live", "captured"]
         self._init_storage()
 
     def _init_storage(self):
@@ -31,7 +31,7 @@ class StorageManager:
         if not self.metadata_file.exists():
             self._save_metadata({cat: {} for cat in self.categories})
 
-        print(f"✓ Storage initialized at: {self.base_path.absolute()}")
+        print(f"Storage initialized at: {self.base_path.absolute()}")
 
     def _save_metadata(self, data: dict):
         """Save metadata to JSON file"""
@@ -75,7 +75,7 @@ class StorageManager:
         all_metadata[category][image_id] = metadata_copy
         self._save_metadata(all_metadata)
 
-        print(f"✓ Saved {category}/{image_id}.jpg ({len(image_data)} bytes)")
+        print(f"Saved {category}/{image_id}.jpg ({len(image_data)} bytes)")
 
     def get_image(self, image_id: str, category: str) -> Optional[dict]:
         """Get image data and metadata"""
@@ -131,7 +131,7 @@ class StorageManager:
         del all_metadata[category][image_id]
         self._save_metadata(all_metadata)
 
-        print(f"✓ Deleted {category}/{image_id}.jpg")
+        print(f"Deleted {category}/{image_id}.jpg")
         return True
 
     def move_image(self, image_id: str, from_category: str, to_category: str) -> bool:
@@ -170,7 +170,7 @@ class StorageManager:
 
         self._save_metadata(all_metadata)
 
-        print(f"✓ Moved {image_id} from {from_category} to {to_category}")
+        print(f"Moved {image_id} from {from_category} to {to_category}")
         return True
 
     def cleanup_expired_images(self):
@@ -201,6 +201,6 @@ class StorageManager:
                     deleted_count += 1
 
         if deleted_count > 0:
-            print(f"✓ Cleaned up {deleted_count} expired images")
+            print(f"Cleaned up {deleted_count} expired images")
 
         return deleted_count

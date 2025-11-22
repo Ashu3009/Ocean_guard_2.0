@@ -5,6 +5,7 @@ function App() {
   const [images, setImages] = useState({
     approved: {},
     suspected: {},
+    warned: {},
     captured: {},
     manual: {},
     live: {}
@@ -95,21 +96,16 @@ function App() {
       <img src={`data:image/jpeg;base64,${img.image}`} alt="Capture" />
       <div className="info">
         <span className="time">{new Date(img.timestamp).toLocaleTimeString()}</span>
-        {img.mode === 'manual' && <span className="badge blue">Manual</span>}
-        {img.mode === 'live' && <span className="badge green">Live</span>}
-        {img.red_percentage > 0 && (
-          <span className={`badge ${img.red_percentage >= 5 ? 'red' : 'gray'}`}>
-            Red: {img.red_percentage}%
-          </span>
-        )}
+        {img.mode === 'manual' && <span className="badge blue">MANUAL</span>}
+        {img.mode === 'live' && <span className="badge green">LIVE</span>}
       </div>
       {showActions && (
         <div className="actions">
           <button onClick={() => handleApprove(img.id)} className="approve">
-            ✓
+            Approve
           </button>
           <button onClick={() => handleWarning(img.id)} className="warning">
-            ⚠
+            Warning
           </button>
         </div>
       )}
@@ -126,7 +122,7 @@ function App() {
   return (
     <div className="app">
       <header>
-        <h1>OceanGuard Monitor</h1>
+        <h1>OceanGuard 2.0</h1>
         <div style={{ display: 'flex', gap: '15px', alignItems: 'center' }}>
           <button
             onClick={handleRemoteCapture}
@@ -141,17 +137,17 @@ function App() {
               fontWeight: '600'
             }}
           >
-            {uploading ? 'Capturing...' : '📸 Capture from ESP32'}
+            {uploading ? 'Capturing...' : 'Capture Manually'}
           </button>
           <span className={`status ${connected ? 'online' : 'offline'}`}>
-            {connected ? '● LIVE' : '○ Reconnecting...'}
+            {connected ? 'LIVE' : 'Reconnecting...'}
           </span>
         </div>
       </header>
 
       <div className="grid-container">
         <section className="section manual">
-          <h2>📸 Manual Captures ({Object.keys(images.manual).length})</h2>
+          <h2>Manual Captures ({Object.keys(images.manual).length})</h2>
           <div className="grid">
             {Object.values(images.manual).map(img => (
               <ImageCard key={img.id} img={img} showActions={true} showDelete={true} />
@@ -160,7 +156,7 @@ function App() {
         </section>
 
         <section className="section suspected">
-          <h2>⚠️ Suspected - Red Detected ({Object.keys(images.suspected).length})</h2>
+          <h2>Warning({Object.keys(images.suspected).length})</h2>
           <div className="grid">
             {Object.values(images.suspected).map(img => (
               <ImageCard key={img.id} img={img} showActions={true} />
@@ -168,8 +164,17 @@ function App() {
           </div>
         </section>
 
+        <section className="section warned">
+          <h2>Warning Issued ({Object.keys(images.warned).length})</h2>
+          <div className="grid">
+            {Object.values(images.warned).map(img => (
+              <ImageCard key={img.id} img={img} showActions={false} showDelete={true} />
+            ))}
+          </div>
+        </section>
+
         <section className="section approved">
-          <h2>✓ Approved ({Object.keys(images.approved).length})</h2>
+          <h2>Approved ({Object.keys(images.approved).length})</h2>
           <div className="grid">
             {Object.values(images.approved).map(img => (
               <ImageCard key={img.id} img={img} showActions={false} showDelete={true} />
@@ -178,18 +183,9 @@ function App() {
         </section>
 
         <section className="section live">
-          <h2>🔴 Live Stream (auto-delete 4 min) ({Object.keys(images.live).length})</h2>
+          <h2>Live Stream - Auto Delete 4min ({Object.keys(images.live).length})</h2>
           <div className="grid">
             {Object.values(images.live).map(img => (
-              <ImageCard key={img.id} img={img} showActions={true} />
-            ))}
-          </div>
-        </section>
-
-        <section className="section captured">
-          <h2>📷 Captured ({Object.keys(images.captured).length})</h2>
-          <div className="grid">
-            {Object.values(images.captured).map(img => (
               <ImageCard key={img.id} img={img} showActions={true} />
             ))}
           </div>

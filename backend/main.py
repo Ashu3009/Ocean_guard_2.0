@@ -20,21 +20,21 @@ async def lifespan(app: FastAPI):
     global images_db
 
     # Startup
-    print("🚀 Starting OceanGuard Backend...")
-    print("✨ HTTP Upload Mode - No MQTT needed!")
+    print("Starting OceanGuard Backend...")
+    print("HTTP Upload Mode - No MQTT needed!")
 
     # Load existing images from storage
-    print("📂 Loading images from storage...")
+    print("Loading images from storage...")
     images_db = storage.get_all_images()
     total_images = sum(len(images_db[cat]) for cat in images_db)
-    print(f"✓ Loaded {total_images} images from storage")
+    print(f"Loaded {total_images} images from storage")
 
     # Cleanup expired images
     storage.cleanup_expired_images()
 
     yield
 
-    print("👋 OceanGuard Backend stopped")
+    print("OceanGuard Backend stopped")
 
 app = FastAPI(lifespan=lifespan)
 
@@ -49,8 +49,9 @@ app.add_middleware(
 
 # Storage - Updated with manual and live captures
 images_db: Dict[str, dict] = {
-    "approved": {},      # ML detected - approved by user
+    "approved": {},      # Admin approved - safe
     "suspected": {},     # ML detected - red color detected
+    "warned": {},        # Admin issued warning - coastguard action needed
     "captured": {},      # ML detected - normal captures (auto-delete 4 min)
     "manual": {},        # Manual captures - never auto-delete
     "live": {}           # Live mode - auto-delete 4 min
@@ -187,7 +188,7 @@ async def upload_image(
         # Process image
         result = await process_image(image_data, mode)
 
-        print(f"✓ Uploaded {mode} image: {result['id']} ({len(image_data)} bytes)")
+        print(f"Uploaded {mode} image: {result['id']} ({len(image_data)} bytes)")
 
         return {
             "status": "success",
@@ -228,22 +229,22 @@ async def approve_image(image_id: str):
 
 @app.post("/api/warning/{image_id}")
 async def mark_warning(image_id: str):
-    """Move image to suspected (warning)"""
-    for category in ["captured", "approved", "live", "manual"]:
+    """Move image to warned (official warning issued)"""
+    for category in ["suspected", "captured", "approved", "live", "manual"]:
         if image_id in images_db[category]:
             # Move in storage
-            storage.move_image(image_id, category, "suspected")
+            storage.move_image(image_id, category, "warned")
 
             # Move in memory
             img = images_db[category].pop(image_id)
-            img["category"] = "suspected"
+            img["category"] = "warned"
             img["auto_delete"] = False
-            images_db["suspected"][image_id] = img
+            images_db["warned"][image_id] = img
 
             await broadcast_update({
                 "type": "move_image",
                 "from_category": category,
-                "to_category": "suspected",
+                "to_category": "warned",
                 "data": img
             })
             return {"status": "warned"}
@@ -278,7 +279,7 @@ async def trigger_capture():
     global capture_trigger
     capture_trigger["should_capture"] = True
     capture_trigger["triggered_at"] = datetime.now().isoformat()
-    print("📸 Remote capture triggered from frontend")
+    print("Remote capture triggered from frontend")
     return {"status": "triggered", "message": "ESP32 will capture on next check"}
 
 
@@ -291,7 +292,7 @@ async def check_trigger():
     if should_capture:
         # Reset flag after ESP32 reads it
         capture_trigger["should_capture"] = False
-        print("✓ ESP32 checked trigger: capture requested")
+        print("ESP32 checked trigger: capture requested")
         return {"capture": True}
 
     return {"capture": False}
