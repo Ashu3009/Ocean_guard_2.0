@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+build/
+.vite/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Models
+models/*.pt
+models/*.weights
+
+# Images
+uploads/
+temp/
+!frontend/public/*.png
+
+# Storage (keep structure, ignore images)
+backend/storage/images/**/*.jpg
+backend/storage/images/**/*.jpeg
+backend/storage/images/**/*.png
+!backend/storage/.gitkeep

@@ -1,0 +1,323 @@
+================================================================================
+                        OCEANGUARD 2.0 - SETUP GUIDE
+================================================================================
+
+Quick Setup (5 Minutes)
+-----------------------
+
+STEP 1: START BACKEND
+---------------------
+Open Terminal 1:
+    cd backend
+    python main.py
+
+Expected Output:
+    🚀 Starting OceanGuard Backend...
+    ✨ HTTP Upload Mode - No MQTT needed!
+    ✓ Loaded 0 images from storage
+    INFO: Uvicorn running on http://0.0.0.0:8001
+
+
+STEP 2: START FRONTEND
+----------------------
+Open Terminal 2:
+    cd frontend
+    npm run dev
+
+Expected Output:
+    VITE v5.4.21 ready in 543 ms
+    ➜ Local: http://localhost:5173/
+
+
+STEP 3: TEST IMMEDIATELY
+------------------------
+Open browser: http://localhost:5173
+Click "📤 Upload Image" button
+Select any image
+See it appear in dashboard!
+
+NO ESP32 NEEDED FOR TESTING!
+
+
+================================================================================
+                            TESTING THE SYSTEM
+================================================================================
+
+WEB UPLOAD TEST:
+---------------
+1. Open http://localhost:5173
+2. Click "📤 Upload Image" button
+3. Select image with red color
+4. Image appears in "⚠️ Suspected" section
+5. Shows red percentage
+
+MANUAL IMAGE TEST:
+-----------------
+1. Upload any normal image
+2. Appears in "📸 Manual Captures"
+3. Has "Manual" badge (blue)
+4. Never auto-deletes
+
+
+================================================================================
+                          ESP32 SETUP (OPTIONAL)
+================================================================================
+
+HARDWARE NEEDED:
+---------------
+- ESP32-CAM (AI-Thinker)
+- Push button
+- USB-to-Serial adapter (for programming)
+
+WIRING:
+-------
+ESP32-CAM Connections:
+  GPIO 12 → Button → GND
+  GPIO 4 = Flash LED (built-in)
+
+ARDUINO IDE SETUP:
+-----------------
+1. Install ESP32 Board Support:
+   File → Preferences → Additional Board Manager URLs:
+   https://dl.espressif.com/dl/package_esp32_index.json
+
+2. Board Settings:
+   Board: AI Thinker ESP32-CAM
+   Upload Speed: 115200
+   Partition: Huge APP
+
+3. NO EXTRA LIBRARIES NEEDED!
+   (WiFi and HTTPClient are built-in)
+
+UPLOAD CODE:
+-----------
+1. Open: esp32/oceanguard_http.ino
+2. Configuration ALREADY DONE:
+   WiFi: "The Student Scoop"
+   Password: "TSS@2023"
+   Server: http://192.168.0.177:8001/api/upload
+
+3. Connect ESP32 via FTDI:
+   TX → RX, RX → TX, GND → GND, 5V → 5V
+   GPIO 0 → GND (programming mode)
+
+4. Click Upload
+5. After upload: Remove GPIO 0, press RESET
+
+SERIAL MONITOR (115200 baud):
+-----------------------------
+Expected Output:
+    === OceanGuard ESP32-CAM (HTTP Mode) ===
+    ✓ Camera initialized!
+    WiFi connected!
+    IP: 192.168.0.XXX
+    ✓ System Ready!
+    ✨ HTTP Upload Mode - No MQTT broker needed!
+
+
+================================================================================
+                            HOW IT WORKS
+================================================================================
+
+ESP32 MODES:
+-----------
+1. LIVE MODE (Auto-capture every 4 seconds):
+   → Captures image
+   → HTTP POST to backend
+   → ML checks for red color
+   → Red found? → "Suspected" (saved forever)
+   → No red? → "Live Stream" (auto-delete 4 min)
+
+2. MANUAL MODE (Button press):
+   → Press button on GPIO 12
+   → LED blinks
+   → Captures image
+   → HTTP POST to backend
+   → Goes to "Manual Captures" (saved forever)
+   → NO ML processing
+
+WEB UPLOAD:
+----------
+   → Click upload button
+   → Select image
+   → Goes to "Manual Captures" (saved forever)
+   → NO ML processing
+
+
+================================================================================
+                          IMAGE CATEGORIES
+================================================================================
+
+📸 Manual Captures:
+  - Source: Web upload OR ESP32 button
+  - ML Detection: NO
+  - Auto-delete: NEVER
+  - Actions: Approve, Warning, Delete
+
+⚠️ Suspected (Red Detected):
+  - Source: ESP32 live mode (red found)
+  - ML Detection: YES
+  - Auto-delete: NEVER
+  - Actions: Approve
+
+✓ Approved:
+  - Source: User clicked "Approve"
+  - Auto-delete: NEVER
+  - Actions: Delete only
+
+🔴 Live Stream:
+  - Source: ESP32 live mode (no red)
+  - ML Detection: YES
+  - Auto-delete: 4 MINUTES
+  - Actions: Approve, Warning
+
+📷 Captured (Legacy):
+  - Source: Old captures
+  - Auto-delete: 4 MINUTES
+
+
+================================================================================
+                          FILE STORAGE
+================================================================================
+
+Images saved at:
+    backend/storage/images/manual/
+    backend/storage/images/suspected/
+    backend/storage/images/approved/
+    backend/storage/images/live/
+    backend/storage/images/captured/
+
+Metadata saved at:
+    backend/storage/metadata.json
+
+Backend restart? Images are SAFE!
+
+
+================================================================================
+                          CONFIGURATION
+================================================================================
+
+YOUR SETUP:
+----------
+WiFi SSID: The Student Scoop
+WiFi Password: TSS@2023
+PC IP: 192.168.0.177
+Backend URL: http://localhost:8001
+Frontend URL: http://localhost:5173
+Upload Endpoint: http://192.168.0.177:8001/api/upload
+
+CHANGE SETTINGS:
+---------------
+Live capture interval (ESP32):
+    File: esp32/oceanguard_http.ino
+    Line: const unsigned long LIVE_CAPTURE_INTERVAL = 4000;
+    Change 4000 to 10000 for 10 seconds
+
+Auto-delete time (Backend):
+    File: backend/main.py
+    Line: delete_delay = 240  # 4 minutes
+    Change 240 to 600 for 10 minutes
+
+ML threshold (Backend):
+    File: backend/ml_detector.py
+    Line: threshold_percentage = 5.0
+    Change 5.0 to 10.0 for stricter detection
+
+
+================================================================================
+                          TROUBLESHOOTING
+================================================================================
+
+BACKEND WON'T START:
+-------------------
+Error: "Address already in use"
+Fix:
+    taskkill /F /IM python.exe
+    python main.py
+
+FRONTEND WON'T START:
+--------------------
+Error: "Port 5173 already in use"
+Fix:
+    taskkill /F /IM node.exe
+    npm run dev
+
+IMAGE NOT APPEARING:
+-------------------
+Check:
+1. Backend running? (http://localhost:8001)
+2. Frontend running? (http://localhost:5173)
+3. Green "● LIVE" status?
+4. Browser console errors? (F12 → Console)
+
+ESP32 WIFI WON'T CONNECT:
+-------------------------
+Check:
+1. SSID correct? "The Student Scoop"
+2. Password correct? "TSS@2023"
+3. 2.4GHz WiFi (ESP32 doesn't support 5GHz)
+4. WiFi in range?
+
+ESP32 UPLOAD FAILED:
+-------------------
+Check:
+1. Backend running?
+2. PC IP still 192.168.0.177? (Check: ipconfig)
+3. ESP32 and PC on same WiFi?
+4. Serial monitor shows "Upload failed"?
+
+
+================================================================================
+                          API ENDPOINTS
+================================================================================
+
+GET  /                         Health check
+GET  /api/images               Get all images
+POST /api/upload               Upload image (file + mode)
+POST /api/approve/{id}         Approve image
+POST /api/warning/{id}         Mark as suspected
+POST /api/delete/{id}          Delete image
+WS   /ws                       WebSocket (real-time updates)
+
+UPLOAD EXAMPLE (curl):
+    curl -X POST http://localhost:8001/api/upload \
+      -F "file=@image.jpg" \
+      -F "mode=manual"
+
+
+================================================================================
+                          FEATURES SUMMARY
+================================================================================
+
+✅ Dual capture modes (Manual + Live)
+✅ ML red color detection (OpenCV)
+✅ Persistent file storage
+✅ Auto-delete temporary images (4 minutes)
+✅ Real-time WebSocket updates
+✅ 5 image categories
+✅ Web upload button (instant testing)
+✅ No MQTT broker needed
+✅ Simple HTTP upload
+✅ ESP32 button control
+
+WHAT'S DIFFERENT FROM MQTT VERSION:
+----------------------------------
+✅ NO Mosquitto installation
+✅ NO broker setup
+✅ NO port configuration
+✅ Simpler debugging (HTTP logs)
+✅ Web upload for instant testing
+✅ Only 2 built-in libraries needed
+
+
+================================================================================
+                          READY TO GO!
+================================================================================
+
+Start backend → Start frontend → Click upload button → Working! 🎉
+
+ESP32 is OPTIONAL for testing!
+
+Questions? Check README.md for detailed documentation.
+
+================================================================================

@@ -1,0 +1,452 @@
+{
+  "manual": {
+    "img_1763804050743": {
+      "id": "img_1763804050743",
+      "timestamp": "2025-11-22T15:04:10.743105",
+      "red_percentage": 0.0,
+      "category": "manual",
+      "mode": "manual",
+      "auto_delete": false,
+      "file_path": "images\\manual\\img_1763804050743.jpg"
+    }
+  },
+  "suspected": {
+    "img_1763801374331": {
+      "id": "img_1763801374331",
+      "timestamp": "2025-11-22T14:19:34.331251",
+      "red_percentage": 10.09,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763801374331.jpg"
+    },
+    "img_1763801378444": {
+      "id": "img_1763801378444",
+      "timestamp": "2025-11-22T14:19:38.444817",
+      "red_percentage": 12.13,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763801378444.jpg"
+    },
+    "img_1763802858545": {
+      "id": "img_1763802858545",
+      "timestamp": "2025-11-22T14:44:18.545065",
+      "red_percentage": 6.56,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763802858545.jpg"
+    },
+    "img_1763802863760": {
+      "id": "img_1763802863760",
+      "timestamp": "2025-11-22T14:44:23.760441",
+      "red_percentage": 9.44,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763802863760.jpg"
+    },
+    "img_1763802867716": {
+      "id": "img_1763802867716",
+      "timestamp": "2025-11-22T14:44:27.716063",
+      "red_percentage": 6.24,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763802867716.jpg"
+    },
+    "img_1763803395583": {
+      "id": "img_1763803395583",
+      "timestamp": "2025-11-22T14:53:15.583736",
+      "red_percentage": 12.7,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803395583.jpg"
+    },
+    "img_1763803399635": {
+      "id": "img_1763803399635",
+      "timestamp": "2025-11-22T14:53:19.635296",
+      "red_percentage": 11.97,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803399635.jpg"
+    },
+    "img_1763803403577": {
+      "id": "img_1763803403577",
+      "timestamp": "2025-11-22T14:53:23.577599",
+      "red_percentage": 10.07,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803403577.jpg"
+    },
+    "img_1763803407592": {
+      "id": "img_1763803407592",
+      "timestamp": "2025-11-22T14:53:27.592723",
+      "red_percentage": 8.28,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803407592.jpg"
+    },
+    "img_1763803415585": {
+      "id": "img_1763803415585",
+      "timestamp": "2025-11-22T14:53:35.585881",
+      "red_percentage": 12.16,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803415585.jpg"
+    },
+    "img_1763803853137": {
+      "id": "img_1763803853137",
+      "timestamp": "2025-11-22T15:00:53.137709",
+      "red_percentage": 3.07,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803853137.jpg"
+    },
+    "img_1763803857138": {
+      "id": "img_1763803857138",
+      "timestamp": "2025-11-22T15:00:57.138529",
+      "red_percentage": 3.08,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803857138.jpg"
+    },
+    "img_1763803861131": {
+      "id": "img_1763803861131",
+      "timestamp": "2025-11-22T15:01:01.131096",
+      "red_percentage": 5.84,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803861131.jpg"
+    },
+    "img_1763803873001": {
+      "id": "img_1763803873001",
+      "timestamp": "2025-11-22T15:01:13.001655",
+      "red_percentage": 4.87,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803873001.jpg"
+    },
+    "img_1763803876994": {
+      "id": "img_1763803876994",
+      "timestamp": "2025-11-22T15:01:16.994850",
+      "red_percentage": 4.42,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803876994.jpg"
+    },
+    "img_1763803881098": {
+      "id": "img_1763803881098",
+      "timestamp": "2025-11-22T15:01:21.098857",
+      "red_percentage": 4.44,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803881098.jpg"
+    },
+    "img_1763803884997": {
+      "id": "img_1763803884997",
+      "timestamp": "2025-11-22T15:01:24.997501",
+      "red_percentage": 18.06,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803884997.jpg"
+    },
+    "img_1763803893170": {
+      "id": "img_1763803893170",
+      "timestamp": "2025-11-22T15:01:33.170726",
+      "red_percentage": 6.71,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803893170.jpg"
+    },
+    "img_1763803897567": {
+      "id": "img_1763803897567",
+      "timestamp": "2025-11-22T15:01:37.567384",
+      "red_percentage": 7.51,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803897567.jpg"
+    },
+    "img_1763803901209": {
+      "id": "img_1763803901209",
+      "timestamp": "2025-11-22T15:01:41.209917",
+      "red_percentage": 8.69,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803901209.jpg"
+    },
+    "img_1763803905171": {
+      "id": "img_1763803905171",
+      "timestamp": "2025-11-22T15:01:45.171767",
+      "red_percentage": 6.84,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803905171.jpg"
+    },
+    "img_1763803909744": {
+      "id": "img_1763803909744",
+      "timestamp": "2025-11-22T15:01:49.744069",
+      "red_percentage": 8.66,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803909744.jpg"
+    },
+    "img_1763803913338": {
+      "id": "img_1763803913338",
+      "timestamp": "2025-11-22T15:01:53.338721",
+      "red_percentage": 9.71,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803913338.jpg"
+    },
+    "img_1763803917130": {
+      "id": "img_1763803917130",
+      "timestamp": "2025-11-22T15:01:57.130246",
+      "red_percentage": 6.59,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803917130.jpg"
+    },
+    "img_1763803923043": {
+      "id": "img_1763803923043",
+      "timestamp": "2025-11-22T15:02:03.043534",
+      "red_percentage": 7.95,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803923043.jpg"
+    },
+    "img_1763803926668": {
+      "id": "img_1763803926668",
+      "timestamp": "2025-11-22T15:02:06.668423",
+      "red_percentage": 9.35,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803926668.jpg"
+    },
+    "img_1763803931471": {
+      "id": "img_1763803931471",
+      "timestamp": "2025-11-22T15:02:11.471314",
+      "red_percentage": 6.43,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803931471.jpg"
+    },
+    "img_1763803934752": {
+      "id": "img_1763803934752",
+      "timestamp": "2025-11-22T15:02:14.752902",
+      "red_percentage": 10.18,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803934752.jpg"
+    },
+    "img_1763803938741": {
+      "id": "img_1763803938741",
+      "timestamp": "2025-11-22T15:02:18.741720",
+      "red_percentage": 5.31,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803938741.jpg"
+    },
+    "img_1763803942950": {
+      "id": "img_1763803942950",
+      "timestamp": "2025-11-22T15:02:22.950043",
+      "red_percentage": 2.37,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803942950.jpg"
+    },
+    "img_1763803951204": {
+      "id": "img_1763803951204",
+      "timestamp": "2025-11-22T15:02:31.204033",
+      "red_percentage": 1.25,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803951204.jpg"
+    },
+    "img_1763803954788": {
+      "id": "img_1763803954788",
+      "timestamp": "2025-11-22T15:02:34.788673",
+      "red_percentage": 1.38,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803954788.jpg"
+    },
+    "img_1763803958917": {
+      "id": "img_1763803958917",
+      "timestamp": "2025-11-22T15:02:38.917415",
+      "red_percentage": 1.38,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803958917.jpg"
+    },
+    "img_1763803962913": {
+      "id": "img_1763803962913",
+      "timestamp": "2025-11-22T15:02:42.913186",
+      "red_percentage": 1.35,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803962913.jpg"
+    },
+    "img_1763803966811": {
+      "id": "img_1763803966811",
+      "timestamp": "2025-11-22T15:02:46.811114",
+      "red_percentage": 1.39,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803966811.jpg"
+    },
+    "img_1763803970899": {
+      "id": "img_1763803970899",
+      "timestamp": "2025-11-22T15:02:50.899722",
+      "red_percentage": 1.24,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803970899.jpg"
+    },
+    "img_1763803974887": {
+      "id": "img_1763803974887",
+      "timestamp": "2025-11-22T15:02:54.887976",
+      "red_percentage": 1.28,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803974887.jpg"
+    },
+    "img_1763803978729": {
+      "id": "img_1763803978729",
+      "timestamp": "2025-11-22T15:02:58.729521",
+      "red_percentage": 1.39,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763803978729.jpg"
+    },
+    "img_1763804056544": {
+      "id": "img_1763804056544",
+      "timestamp": "2025-11-22T15:04:16.544283",
+      "red_percentage": 5.75,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763804056544.jpg"
+    },
+    "img_1763804060890": {
+      "id": "img_1763804060890",
+      "timestamp": "2025-11-22T15:04:20.890394",
+      "red_percentage": 2.94,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763804060890.jpg"
+    },
+    "img_1763804064305": {
+      "id": "img_1763804064305",
+      "timestamp": "2025-11-22T15:04:24.305243",
+      "red_percentage": 3.39,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763804064305.jpg"
+    },
+    "img_1763804068749": {
+      "id": "img_1763804068749",
+      "timestamp": "2025-11-22T15:04:28.749225",
+      "red_percentage": 3.54,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763804068749.jpg"
+    },
+    "img_1763804072879": {
+      "id": "img_1763804072879",
+      "timestamp": "2025-11-22T15:04:32.879120",
+      "red_percentage": 3.58,
+      "category": "suspected",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\suspected\\img_1763804072879.jpg"
+    }
+  },
+  "approved": {
+    "img_1763801370331": {
+      "id": "img_1763801370331",
+      "timestamp": "2025-11-22T14:19:30.331384",
+      "red_percentage": 6.17,
+      "category": "approved",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\approved\\img_1763801370331.jpg"
+    },
+    "img_1763803889255": {
+      "id": "img_1763803889255",
+      "timestamp": "2025-11-22T15:01:29.255701",
+      "red_percentage": 6.89,
+      "category": "approved",
+      "mode": "live",
+      "auto_delete": false,
+      "file_path": "images\\approved\\img_1763803889255.jpg"
+    }
+  },
+  "live": {
+    "img_1763803427581": {
+      "id": "img_1763803427581",
+      "timestamp": "2025-11-22T14:53:47.581241",
+      "red_percentage": 4.82,
+      "category": "live",
+      "mode": "live",
+      "auto_delete": true,
+      "file_path": "images\\live\\img_1763803427581.jpg"
+    },
+    "img_1763803431556": {
+      "id": "img_1763803431556",
+      "timestamp": "2025-11-22T14:53:51.556894",
+      "red_percentage": 0.0,
+      "category": "live",
+      "mode": "live",
+      "auto_delete": true,
+      "file_path": "images\\live\\img_1763803431556.jpg"
+    },
+    "img_1763803435553": {
+      "id": "img_1763803435553",
+      "timestamp": "2025-11-22T14:53:55.553676",
+      "red_percentage": 0.0,
+      "category": "live",
+      "mode": "live",
+      "auto_delete": true,
+      "file_path": "images\\live\\img_1763803435553.jpg"
+    }
+  },
+  "captured": {}
+}

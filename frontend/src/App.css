@@ -1,0 +1,189 @@
+.app {
+  min-height: 100vh;
+  background: #0f172a;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #1e293b;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+header h1 {
+  color: #60a5fa;
+  font-size: 28px;
+}
+
+.status {
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.status.online {
+  background: #065f46;
+  color: #6ee7b7;
+}
+
+.status.offline {
+  background: #991b1b;
+  color: #fca5a5;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 1200px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.section {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.section h2 {
+  margin-bottom: 15px;
+  font-size: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #334155;
+}
+
+.section.approved h2 { color: #34d399; }
+.section.suspected h2 { color: #fbbf24; }
+.section.captured h2 { color: #94a3b8; }
+.section.manual h2 { color: #60a5fa; }
+.section.live h2 { color: #f87171; }
+
+.grid {
+  display: grid;
+  gap: 15px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.grid::-webkit-scrollbar {
+  width: 8px;
+}
+
+.grid::-webkit-scrollbar-track {
+  background: #0f172a;
+  border-radius: 4px;
+}
+
+.grid::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 4px;
+}
+
+.image-card {
+  background: #0f172a;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.image-card:hover {
+  transform: scale(1.02);
+}
+
+.image-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  font-size: 12px;
+}
+
+.time {
+  color: #94a3b8;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.badge.red {
+  background: #991b1b;
+  color: #fca5a5;
+}
+
+.badge.gray {
+  background: #374151;
+  color: #9ca3af;
+}
+
+.badge.blue {
+  background: #1e40af;
+  color: #93c5fd;
+}
+
+.badge.green {
+  background: #065f46;
+  color: #6ee7b7;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+}
+
+.actions button {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.approve {
+  background: #059669;
+  color: white;
+}
+
+.approve:hover {
+  background: #047857;
+}
+
+.warning {
+  background: #d97706;
+  color: white;
+}
+
+.warning:hover {
+  background: #b45309;
+}
+
+.delete {
+  background: #dc2626;
+  color: white;
+}
+
+.delete:hover {
+  background: #991b1b;
+}

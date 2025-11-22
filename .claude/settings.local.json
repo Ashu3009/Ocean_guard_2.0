@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(where:*)",
+      "Bash(choco:*)",
+      "Bash(del MOSQUITTO_INSTALL.md HTTP_SETUP.md SETUP_GUIDE.md QUICK_START.md)",
+      "Bash(git init:*)",
+      "Bash(git config:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
