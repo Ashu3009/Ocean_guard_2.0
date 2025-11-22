@@ -310,15 +310,6 @@
     }
   },
   "approved": {
-    "img_1763801370331": {
-      "id": "img_1763801370331",
-      "timestamp": "2025-11-22T14:19:30.331384",
-      "red_percentage": 6.17,
-      "category": "approved",
-      "mode": "live",
-      "auto_delete": false,
-      "file_path": "images\\approved\\img_1763801370331.jpg"
-    },
     "img_1763803889255": {
       "id": "img_1763803889255",
       "timestamp": "2025-11-22T15:01:29.255701",
